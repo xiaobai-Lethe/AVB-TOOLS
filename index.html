@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="浏览器本地运行的 Android Verified Boot 元数据签名与重建工作台" />
+    <meta name="theme-color" content="#111315" />
+    <!-- Resolves against the navigation site that hosts this build under /AVB/. -->
+    <link rel="icon" type="image/jpeg" href="../ICO.jpg" />
+    <script>
+      (() => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem('avb-tools-theme');
+        } catch {}
+        const theme = ['light', 'dark', 'industrial', 'eye'].includes(stored) ? stored : 'dark';
+        const themeColors = {
+          light: '#e9eef4',
+          dark: '#111315',
+          industrial: '#151613',
+          eye: '#e8efe9',
+        };
+        const dark = theme === 'dark' || theme === 'industrial';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        document.documentElement.style.backgroundColor = themeColors[theme];
+        document.documentElement.classList.toggle('arco-theme-dark', dark);
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors[theme]);
+      })();
+    </script>
+    <title>AVB Tools · Verified Boot 元数据工作台</title>
+  </head>
+  <body>
+    <!--
+      THESIS: 高风险的 AVB 元数据重建被收进一台安静、精确的桌面仪器；每一个偏移、salt 与签名结果都摆在明面上。
+      OWN-WORLD: 石墨与柔银表面、单一校准强调色、发丝分隔线、紧凑控件与功能性 Lucide 图标。
+      STORY: 欢迎页确认本地责任，工作台按「镜像 -> 设置 -> 执行 -> 产出」的顺序展开，日志始终可见。
+      FORM: Setup Assistant Instrument Console，与 EDL Web Flash 同一视觉世界。
+      FINISH: 与真实 avbtool.py 的逐字节对拍是这个工具的验收线。
+    -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

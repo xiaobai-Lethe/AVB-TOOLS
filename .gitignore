@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src/wasm/pkg/
+wasm/target/
+*.local
+.DS_Store
+.agents/
+.claude/
+.codex/
+.impeccable/
+skills-lock.json
